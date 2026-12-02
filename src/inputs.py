@@ -1,7 +1,7 @@
-def pedir_dato(mensaje, validador, leer=input):
+def ask_data(message, validation, read=input):
     while True:
         try:
-            return validador(leer(mensaje))
+            return validation(read(message))
         except (TypeError, ValueError) as error:
             print(f"{error} Intenta nuevamente.")
 

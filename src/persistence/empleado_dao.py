@@ -1,4 +1,4 @@
-from dominio.empleado import Empleado
+from dominio.client import Empleado
 from persistencia.conexion import abrir_conexion, marcador_sql
 
 class EmpleadoDAO:

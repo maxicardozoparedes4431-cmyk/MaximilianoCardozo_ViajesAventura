@@ -6,18 +6,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
-def obtener_motor():
+def get_engine():
     return os.getenv("DB_ENGINE", "sqlite").lower()
 
 
-def abrir_conexion():
-    motor = obtener_motor()
+def open_connection():
+    db_engine = get_engine()
 
-    if motor == "sqlite":
-        return sqlite3.connect(os.getenv("DB_NAME", "ecotech.db"))
+    if db_engine == "sqlite":
+        return sqlite3.connect(os.getenv("DB_NAME", "viajesaventura.db"))
 
-    if motor == "mysql":
+    if db_engine == "mysql":
         return pymysql.connect(
             host=os.getenv("DB_HOST", "localhost"),
             port=int(os.getenv("DB_PORT", "3306")),
@@ -27,10 +26,10 @@ def abrir_conexion():
             charset="utf8mb4",
         )
 
-    raise ValueError(f"Motor no soportado: {motor}")
+    raise ValueError(f"Motor no soportado: {db_engine}")
 
 
-def marcador_sql():
-    if obtener_motor() == "sqlite":
+def sql_marker():
+    if get_engine() == "sqlite":
         return "?"
     return "%s"
