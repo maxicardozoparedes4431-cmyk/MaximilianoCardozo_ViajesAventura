@@ -24,7 +24,7 @@ cp .env.example .env
 
 # Iniciar con SQLite
 
-SQLite no requiere instalar ni ejecutar un servidor de base de datos. Editá el
+SQLite no requiere instalar ni ejecutar un servidor de base de datos. Edita el
 archivo `.env` con esta configuración:
 
 ```env
