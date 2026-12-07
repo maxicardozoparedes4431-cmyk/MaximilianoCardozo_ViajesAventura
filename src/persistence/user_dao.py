@@ -1,4 +1,4 @@
-from dominio.user import User
+from domain.user import User
 from persistence.connection import open_connection, sql_marker
 
 class UserDAO:
@@ -9,10 +9,10 @@ class UserDAO:
         cursor = connection.cursor()
         marker = sql_marker()
         sql = f"""
-        INSERT INTO usuario (nombre, pass, client_id, role)
-        VALUES ({marker}, {marker}, {marker}, {marker})
+        INSERT INTO user (username, pass, role)
+        VALUES ({marker}, {marker}, {marker})
         """
-        cursor.execute(sql, (user.username, user.pass_hash, user.client_id, user.role))
+        cursor.execute(sql, (user.username, user.password_hash, user.role))
         user.id = cursor.lastrowid
         connection.commit()
         connection.close()
@@ -24,8 +24,7 @@ class UserDAO:
             id=row[0],
             username=row[1],
             password_hash=row[2],
-            client_id=row[3],
-            role=row[4]
+            role=row[3]
         )
 
     @staticmethod
@@ -35,9 +34,8 @@ class UserDAO:
         marker = sql_marker()
         
         sql = f"""
-        SELECT u.userID, u.username, u.pass, c.id, u.role
+        SELECT u.userID, u.username, u.pass, u.role
         FROM user u
-        JOIN client c ON c.userID = u.userID
         WHERE u.username = {marker}
         """
 

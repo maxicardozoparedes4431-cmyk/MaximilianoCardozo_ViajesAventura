@@ -6,7 +6,7 @@ def create_tables():
     cursor = connection.cursor()
     if get_engine() == "sqlite":
         sql_client = '''
-        CREATE TABLE client (
+        CREATE TABLE IF NOT EXISTS client (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             userID INTEGER NOT NULL UNIQUE,
             nombre TEXT NOT NULL UNIQUE,
@@ -18,7 +18,7 @@ def create_tables():
         '''
                 
         sql_package = '''
-        CREATE TABLE package (
+        CREATE TABLE IF NOT EXISTS package (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             start_date DATE,
@@ -31,7 +31,7 @@ def create_tables():
         '''
 
         sql_destination = '''
-        CREATE TABLE destinations (
+        CREATE TABLE IF NOT EXISTS destinations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
             country TEXT NOT NULL,
@@ -42,7 +42,7 @@ def create_tables():
         '''
 
         sql_package_destination = '''
-        CREATE TABLE package_destination (
+        CREATE TABLE IF NOT EXISTS package_destination (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             package_id INTEGER NOT NULL,
             destination_id INTEGER NOT NULL,
@@ -57,7 +57,7 @@ def create_tables():
         '''
 
         sql_reservation = '''
-        CREATE TABLE reservations (
+        CREATE TABLE IF NOT EXISTS reservations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             customer_id INTEGER NOT NULL,
             package_id INTEGER NOT NULL,
@@ -73,7 +73,7 @@ def create_tables():
         '''
 
         sql_user = '''
-        CREATE TABLE user (
+        CREATE TABLE IF NOT EXISTS user (
             userID INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT NOT NULL UNIQUE,
             pass TEXT NOT NULL,
@@ -82,7 +82,7 @@ def create_tables():
         '''
     else:   
         sql_client = '''
-        CREATE TABLE client (
+        CREATE TABLE IF NOT EXISTS client (
             id INT AUTO_INCREMENT PRIMARY KEY,
             userID INT NOT NULL UNIQUE,
             nombre VARCHAR(150) NOT NULL UNIQUE,
@@ -94,7 +94,7 @@ def create_tables():
         '''
         
         sql_package = '''
-        CREATE TABLE package (
+        CREATE TABLE IF NOT EXISTS package (
             id INT AUTO_INCREMENT PRIMARY KEY,
             name VARCHAR(150) NOT NULL,
             start_date DATE,
@@ -107,7 +107,7 @@ def create_tables():
         '''
 
         sql_destination = '''
-        CREATE TABLE destinations (
+        CREATE TABLE IF NOT EXISTS destinations (
             id INT AUTO_INCREMENT PRIMARY KEY,
             name VARCHAR(150) NOT NULL,
             country VARCHAR(100) NOT NULL,
@@ -118,7 +118,7 @@ def create_tables():
         '''
 
         sql_package_destination = '''
-        CREATE TABLE package_destination (
+        CREATE TABLE IF NOT EXISTS package_destination (
             id INT AUTO_INCREMENT PRIMARY KEY,
             package_id INT NOT NULL,
             destination_id INT NOT NULL,
@@ -133,7 +133,7 @@ def create_tables():
         '''
 
         sql_reservation = '''
-        CREATE TABLE reservations (
+        CREATE TABLE IF NOT EXISTS reservations (
             id INT AUTO_INCREMENT PRIMARY KEY,
             customer_id INT NOT NULL,
             package_id INT NOT NULL,
@@ -149,14 +149,13 @@ def create_tables():
         '''
 
         sql_user = '''
-        CREATE TABLE user (
+        CREATE TABLE IF NOT EXISTS user (
             userID INT AUTO_INCREMENT PRIMARY KEY,
             username VARCHAR(40) NOT NULL UNIQUE,
             pass VARCHAR(255) NOT NULL,
             role VARCHAR(50) DEFAULT 'client'
         );
         '''
-
 
     cursor.execute(sql_user)
     cursor.execute(sql_client)

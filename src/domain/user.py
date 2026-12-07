@@ -4,11 +4,10 @@ class User:
     MIN_PASSWORD = 6
     ROLES = ("admin", "client")
     
-    def __init__(self, username, password_hash, client_id, role="client", id=None):
-        if type(client_id) is not int or client_id <= 0:
+    def __init__(self, username, password_hash, role="client", id=None):
+        if type(id) is not int or id <= 0:
             raise ValueError("El ID del cliente debe ser positivo.")
         self.id = id
-        self.client_id = client_id
         self.username = self.normalize_username(username)
         self.password_hash = password_hash
         self.role = self.validate_role(role)

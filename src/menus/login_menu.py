@@ -1,29 +1,35 @@
-from getpass import getpass
+from pwinput import pwinput
 from inputs import ask_data
-from servicios.auntenthication import register_user, authenticate
-from dominio.user import User
+from services.authentication import register_user, authenticate
+from domain.user import User
+import random
+import subprocess
+from time import sleep
+
+def cls():
+        subprocess.run("cls", shell=True)
+        sleep(random.choice([1, 1.2, 1.5, 2]))
 
 def request_registration():
         try:
-                client_id = ask_data("ID del cliente: ", int)
+                user_id = ask_data("ID del cliente: ", int)
                 username = ask_data("Ingrese su nombre de usuario: ", User.normalize_username)
-                password = ask_data("Ingrese su contraseña: ", User.validate_password, getpass)
+                password = pwinput("Ingrese su contraseña: ")
                 
-                if password != getpass("Repita la contraseña: "):
+                if password != pwinput("Repita la contraseña: "):
                         print("Las contraseñas no coinciden. Vuelva al registro.")
                         return None
-                
-                role = ask_data("Rol: ", User.validate_role)
-                user_id = register_user(client_id, username, password, role)
+                        
+                user_id = register_user(user_id, username, password, "client")
         except (TypeError, ValueError) as error:
-                print(error)
+                input(error)
                 return None
         input(f"Cuenta creada correctamente. ID: {user_id}")
         return user_id
 
 def request_login():
         username = input("Usuario: ")
-        password = getpass("Contraseña: ")
+        password = pwinput("Contraseña: ")
 
         try:
                 user = authenticate(username, password)

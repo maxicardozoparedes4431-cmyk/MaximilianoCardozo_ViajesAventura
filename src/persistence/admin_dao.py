@@ -45,7 +45,6 @@ class AdminDAO:
         """)
 
     @staticmethod
-    @staticmethod
     def create_client(username, password_hash, full_name, email, phone):
         marker = sql_marker()
         connection = open_connection()
@@ -119,14 +118,14 @@ class AdminDAO:
     def list_packages():
         return AdminDAO._fetch_all("""
             SELECT id, name, start_date, end_date, base_price,
-                   state, max_capacity, description
+                state, max_capacity, description
             FROM package
             ORDER BY id
         """)
 
     @staticmethod
     def create_package(name, start_date, end_date, base_price, state,
-                       max_capacity, description):
+                    max_capacity, description):
         marker = sql_marker()
         return AdminDAO._execute(
             f"""
@@ -138,12 +137,12 @@ class AdminDAO:
                     {marker}, {marker}, {marker})
             """,
             (name, start_date, end_date, base_price, state,
-             max_capacity, description),
+            max_capacity, description),
         )
 
     @staticmethod
     def update_package(package_id, name, start_date, end_date, base_price,
-                       state, max_capacity, description):
+                    state, max_capacity, description):
         marker = sql_marker()
         AdminDAO._execute(
             f"""
@@ -154,7 +153,7 @@ class AdminDAO:
             WHERE id = {marker}
             """,
             (name, start_date, end_date, base_price, state,
-             max_capacity, description, package_id),
+            max_capacity, description, package_id),
         )
 
     @staticmethod
@@ -188,7 +187,7 @@ class AdminDAO:
 
     @staticmethod
     def update_destination(destination_id, name, country, description,
-                           base_price, status):
+                        base_price, status):
         marker = sql_marker()
         AdminDAO._execute(
             f"""
@@ -212,8 +211,8 @@ class AdminDAO:
     def list_package_destinations():
         return AdminDAO._fetch_all("""
             SELECT pd.id, pd.package_id, p.name, pd.destination_id, d.name,
-                   pd.visit_order, pd.additional_cost,
-                   pd.package_destination_status
+                pd.visit_order, pd.additional_cost,
+                pd.package_destination_status
             FROM package_destination pd
             JOIN package p ON p.id = pd.package_id
             JOIN destinations d ON d.id = pd.destination_id
@@ -222,7 +221,7 @@ class AdminDAO:
 
     @staticmethod
     def create_package_destination(package_id, destination_id, visit_order,
-                                   additional_cost, status):
+                                additional_cost, status):
         marker = sql_marker()
         return AdminDAO._execute(
             f"""
@@ -237,7 +236,7 @@ class AdminDAO:
 
     @staticmethod
     def update_package_destination(link_id, package_id, destination_id,
-                                   visit_order, additional_cost, status):
+                                visit_order, additional_cost, status):
         marker = sql_marker()
         AdminDAO._execute(
             f"""
@@ -248,7 +247,7 @@ class AdminDAO:
             WHERE id = {marker}
             """,
             (package_id, destination_id, visit_order, additional_cost,
-             status, link_id),
+            status, link_id),
         )
 
     @staticmethod
@@ -263,7 +262,7 @@ class AdminDAO:
     def list_reservations():
         return AdminDAO._fetch_all("""
             SELECT r.id, r.customer_id, c.nombre, r.package_id, p.name,
-                   r.reservation_date, r.people_count, r.total_cost, r.status
+                r.reservation_date, r.people_count, r.total_cost, r.status
             FROM reservations r
             JOIN client c ON c.id = r.customer_id
             JOIN package p ON p.id = r.package_id
@@ -272,7 +271,7 @@ class AdminDAO:
 
     @staticmethod
     def create_reservation(customer_id, package_id, reservation_date,
-                           people_count, total_cost, status):
+                        people_count, total_cost, status):
         marker = sql_marker()
         return AdminDAO._execute(
             f"""
@@ -283,12 +282,12 @@ class AdminDAO:
             VALUES ({marker}, {marker}, {marker}, {marker}, {marker}, {marker})
             """,
             (customer_id, package_id, reservation_date, people_count,
-             total_cost, status),
+            total_cost, status),
         )
 
     @staticmethod
     def update_reservation(reservation_id, customer_id, package_id,
-                           reservation_date, people_count, total_cost, status):
+                        reservation_date, people_count, total_cost, status):
         marker = sql_marker()
         AdminDAO._execute(
             f"""
@@ -299,7 +298,7 @@ class AdminDAO:
             WHERE id = {marker}
             """,
             (customer_id, package_id, reservation_date, people_count,
-             total_cost, status, reservation_id),
+            total_cost, status, reservation_id),
         )
 
     @staticmethod
