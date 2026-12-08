@@ -11,7 +11,7 @@ Este proyecto se realizó en base a la arquitectura de capas, los diagramas del 
 # Como levantar el proyecto en otro equipo
 
 En el nuevo equipo necesitás tener instalados Git y Python 3. Luego, abre
-Git Bash desde la carpeta del proyecto y ejecutá:
+Git Bash desde el escritorio y ejecuta:
 
 ```git bash
 git clone https://github.com/maxicardozoparedes4431-cmyk/MaximilianoCardozo_ViajesAventura
