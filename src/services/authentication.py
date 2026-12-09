@@ -46,5 +46,6 @@ def authenticate(username, password):
         id=account.id,
         username=account.username,
         password_hash=account.password_hash,
-        role=account.role
+        role=account.role,
+        client_id=account.client_id,
     )

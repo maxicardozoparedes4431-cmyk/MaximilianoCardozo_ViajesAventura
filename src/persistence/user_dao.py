@@ -45,7 +45,8 @@ class UserDAO:
             id=row[0],
             username=row[1],
             password_hash=row[2],
-            role=row[3]
+            role=row[3],
+            client_id=row[4] if len(row) > 4 else None,
         )
 
     @staticmethod
@@ -55,8 +56,9 @@ class UserDAO:
         marker = sql_marker()
         
         sql = f"""
-        SELECT u.userID, u.username, u.pass, u.role
+        SELECT u.userID, u.username, u.pass, u.role, c.id
         FROM user u
+        LEFT JOIN client c ON c.userID = u.userID
         WHERE u.username = {marker}
         """
 
@@ -76,7 +78,7 @@ class UserDAO:
         connection = open_connection()
         cursor = connection.cursor()
         cursor.execute("""
-            SELECT u.userID, u.username, u.pass, c.id, u.role
+            SELECT u.userID, u.username, u.pass, u.role, c.id
             FROM user u
             JOIN client c ON c.userID = u.userID
         """)
