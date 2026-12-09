@@ -14,13 +14,13 @@ def create_hash(password):
     password_bytes, bcrypt.gensalt()
     ).decode("utf-8")
 
-def register_user(id, username, password, role):
+def register_user(username, password, full_name, email, phone):
     username = User.normalize_username(username)
     if UserDAO.find_by_username(username) is not None:
         raise ValueError("No se pudo crear esa cuenta.")
     stored_hash = create_hash(password)
-    user = User(username, stored_hash, role, id)
-    return UserDAO.register_user(user)
+    user = User(username, stored_hash)
+    return UserDAO.register_user(user, full_name, email, phone)
 
 def authenticate(username, password):
     username = User.normalize_username(username)

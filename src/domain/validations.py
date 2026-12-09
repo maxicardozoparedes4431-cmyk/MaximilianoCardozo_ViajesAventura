@@ -50,3 +50,18 @@ def _read_active_state(prompt="Estado (1 activo, 0 inactivo): "):
         if value in ("0", "1"):
             return int(value)
         print("Ingrese 1 para activo o 0 para inactivo.")
+
+
+def _validate_required_text(value):
+        if not isinstance(value, str):
+                raise TypeError("El valor debe ser texto.")
+        value = value.strip()
+        if not value:
+                raise ValueError("El valor no puede quedar vacío.")
+        return value
+
+def _validate_email(value):
+        email = _validate_required_text(value)
+        if "@" not in email or "." not in email.rsplit("@", 1)[-1]:
+                raise ValueError("Ingrese un correo electrónico válido.")
+        return email

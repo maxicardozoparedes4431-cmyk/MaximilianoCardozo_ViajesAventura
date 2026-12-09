@@ -5,7 +5,7 @@ class User:
     ROLES = ("admin", "client")
     
     def __init__(self, username, password_hash, role="client", id=None):
-        if type(id) is not int or id <= 0:
+        if id is not None and (type(id) is not int or id <= 0):
             raise ValueError("El ID del cliente debe ser positivo.")
         self.id = id
         self.username = self.normalize_username(username)

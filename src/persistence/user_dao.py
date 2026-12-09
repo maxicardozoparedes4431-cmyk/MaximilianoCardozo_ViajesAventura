@@ -1,22 +1,43 @@
+import sqlite3
+import pymysql
 from domain.user import User
 from persistence.connection import open_connection, sql_marker
 
 class UserDAO:
 
     @staticmethod
-    def register_user(user):
+    def register_user(user, full_name, email, phone):
         connection = open_connection()
-        cursor = connection.cursor()
-        marker = sql_marker()
-        sql = f"""
-        INSERT INTO user (username, pass, role)
-        VALUES ({marker}, {marker}, {marker})
-        """
-        cursor.execute(sql, (user.username, user.password_hash, user.role))
-        user.id = cursor.lastrowid
-        connection.commit()
-        connection.close()
-        return user
+        try:
+            cursor = connection.cursor()
+            marker = sql_marker()
+            cursor.execute(
+                f"""
+                INSERT INTO user (username, pass, role)
+                VALUES ({marker}, {marker}, {marker})
+                """,
+                (user.username, user.password_hash, user.role),
+            )
+            user.id = cursor.lastrowid
+            cursor.execute(
+                f"""
+                INSERT INTO client (userID, nombre, correo, telefono)
+                VALUES ({marker}, {marker}, {marker}, {marker})
+                """,
+                (user.id, full_name, email, phone),
+            )
+            connection.commit()
+            return user
+        except (sqlite3.IntegrityError, pymysql.err.IntegrityError) as error:
+            connection.rollback()
+            raise ValueError(
+                "El usuario, nombre o correo ya está registrado."
+            ) from error
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
 
     @staticmethod
     def show_info(row):

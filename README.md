@@ -1,6 +1,6 @@
 # Viajes Aventura // Maximiliano Cardozo
 
-# Analisís del caso
+# Análisis del caso
 La empresa Viajes Aventura nos encargo a crear un programa de reservas de viajes con su menú de inicio de sesion y registro, en este programa, los clientes pueden realizar reservas de viajes, consultar paquetes, destinos y su disponibilidad, los clientes también pueden revisar su historial de reservas con todos los detalles necesarios.
 
 Los administradores pueden realizar todo tipo de cambios a clientes, reservas, paquetes y destinos en base a un CRUD operando dentro de una base de datos local.
